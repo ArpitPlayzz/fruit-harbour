@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b12" />
+  <meta name="description" content="Nexus — a clean hub for gaming guides, builds and community resources." />
+  <title>Nexus — Gaming Resource Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Nexus home"><span class="brand-mark">N</span><span>NEXUS<span class="brand-dot">.</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#explore">Explore</a>
+      <a class="nav-link" href="#categories">Categories</a>
+      <a class="nav-link" href="#community">Community</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">☼</button>
+      <button class="submit-btn" id="openSubmit"><span>＋</span> Submit resource</button>
+      <button class="mobile-menu icon-btn" id="mobileMenu" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="explore">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> THE COMMUNITY RESOURCE HUB</div>
+        <h1>Level up your<br><span>game.</span></h1>
+        <p class="hero-description">Discover useful guides, builds, tools and community-made resources — all in one place.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#library">Explore resources <span>↗</span></a>
+          <a class="text-btn" href="#community">How it works <span>→</span></a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="resourceCount">08</strong><span>Resources</span></div>
+          <i></i><div><strong>03</strong><span>Categories</span></div>
+          <i></i><div><strong>24/7</strong><span>Open access</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Abstract neon gaming artwork">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-core"><div class="core-inner">N<span>✦</span></div></div>
+        <div class="float-card float-top"><span class="mini-icon purple">✧</span><div><b>Discover</b><small>New resources</small></div><span class="tiny-arrow">↗</span></div>
+        <div class="float-card float-bottom"><span class="mini-icon green">✓</span><div><b>Community picks</b><small>Handpicked content</small></div><span class="live-dot"></span></div>
+        <div class="art-caption">BUILT FOR PLAYERS <span>✳</span></div>
+      </div>
+    </section>
+
+    <section class="category-strip" id="categories">
+      <div><span class="strip-icon">◈</span><span><b>Curated resources</b><small>Useful, organized content</small></span></div>
+      <div><span class="strip-icon">⌕</span><span><b>Quick discovery</b><small>Find what you need faster</small></span></div>
+      <div><span class="strip-icon">♡</span><span><b>Your saved list</b><small>Keep favorites close</small></span></div>
+    </section>
+
+    <section class="library-section" id="library">
+      <div class="section-heading">
+        <div><div class="eyebrow muted">THE LIBRARY</div><h2>Explore resources<span class="heading-dot">.</span></h2><p>Guides and helpful content selected for the community.</p></div>
+        <div class="view-label"><span class="live-dot"></span> UPDATED COLLECTION</div>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search resources..." autocomplete="off"><kbd>⌘ K</kbd></label>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-filter="all">All <span id="allCount">8</span></button>
+          <button class="filter-tab" data-filter="guides">Guides</button>
+          <button class="filter-tab" data-filter="builds">Builds</button>
+          <button class="filter-tab" data-filter="tools">Tools</button>
+          <button class="filter-tab saved-tab" data-filter="saved">♡ Saved</button>
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="Sort resources"><option value="featured">Featured</option><option value="az">A to Z</option><option value="newest">Newest</option></select>
+      </div>
+      <div class="results-line"><span id="resultsLabel">Showing all resources</span><button id="clearFilters" class="clear-btn">Clear filters ↗</button></div>
+      <div class="resource-grid" id="resourceGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>No resources found</h3><p>Try another search or clear your filters.</p><button class="secondary-btn" id="resetSearch">Reset filters</button></div>
+    </section>
+
+    <section class="community-banner" id="community">
+      <div class="banner-orb">✦</div>
+      <div><div class="eyebrow">BUILT WITH THE COMMUNITY</div><h2>Have something useful?</h2><p>Share a guide, build or tool that could help other players.</p></div>
+      <button class="primary-btn" id="bannerSubmit">Submit a resource <span>↗</span></button>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">N</span><span>NEXUS<span class="brand-dot">.</span></span></a><span>Made for the gaming community.</span><span class="footer-right">© <span id="year"></span> NEXUS</span></footer>
+
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal detail-modal"><button class="modal-close" data-close aria-label="Close">×</button><div class="detail-cover" id="detailCover"><span id="detailEmoji">✦</span></div><div class="modal-content"><div class="card-meta"><span class="tag" id="detailCategory"></span><span class="meta-dot">•</span><span id="detailDate"></span></div><h2 id="detailTitle"></h2><p id="detailDescription"></p><div class="detail-note"><b>About this resource</b><span id="detailLong"></span></div><div class="modal-actions"><button class="primary-btn" id="detailAction">Open resource <span>↗</span></button><button class="secondary-btn" id="detailSave">♡ Save</button></div></div></div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+    <div class="modal submit-modal"><button class="modal-close" data-close aria-label="Close">×</button><div class="eyebrow muted">COMMUNITY CONTRIBUTION</div><h2 id="submitTitle">Share a resource<span class="heading-dot">.</span></h2><p class="modal-intro">Add a helpful guide, build or tool to your local collection.</p>
+      <form id="submitForm">
+        <label>Resource title<input name="title" required maxlength="60" placeholder="e.g. Beginner leveling guide"></label>
+        <div class="form-row"><label>Category<select name="category"><option value="guides">Guide</option><option value="builds">Build</option><option value="tools">Tool</option></select></label><label>Game<input name="game" required maxlength="30" placeholder="e.g. Blox Fruits"></label></div>
+        <label>Short description<textarea name="description" required maxlength="180" rows="3" placeholder="What will players learn?"></textarea></label>
+        <label>Resource link <input name="url" type="url" placeholder="https://example.com (optional)"></label>
+        <div class="form-hint">Submissions are saved in this browser only. A live public submission system needs a backend.</div>
+        <button class="primary-btn form-submit" type="submit">Add to my collection <span>↗</span></button>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
